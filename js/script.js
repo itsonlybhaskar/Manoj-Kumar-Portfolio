@@ -40,9 +40,34 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLightbox();
 });
 
-document.getElementById('contactForm').addEventListener('submit', e => {
+const contactForm = document.getElementById('contactForm');
+const formMessage = document.getElementById('formMessage');
+
+contactForm.addEventListener('submit', async e => {
   e.preventDefault();
-  document.getElementById('formMessage').textContent =
-    'Thank you for your message. Please connect using the phone or email shown on this page.';
-  e.target.reset();
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = 'Sending...';
+  formMessage.textContent = '';
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: 'POST',
+      body: new FormData(contactForm),
+      headers: { 'Accept': 'application/json' }
+    });
+    const result = await response.json();
+
+    if (!response.ok || result.success === 'false' || result.success === false) {
+      throw new Error(result.message || 'The message could not be sent.');
+    }
+
+    formMessage.textContent = 'Thank you! Your message has been sent successfully.';
+    contactForm.reset();
+  } catch (error) {
+    formMessage.textContent = 'Sorry, your message could not be sent right now. Please email manoj.belsar@gmail.com directly.';
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = 'Send Message';
+  }
 });
