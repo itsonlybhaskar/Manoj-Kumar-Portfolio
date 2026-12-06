@@ -162,3 +162,35 @@ img { max-width: 100%; }
   .gallery-story-content { padding: 24px; }
   .footer-inner { flex-wrap: wrap; }
 }
+
+
+/* Inline contact-form submission feedback */
+.contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  justify-self: start;
+  min-width: 160px;
+  transition: background-color .2s ease, transform .2s ease, opacity .2s ease;
+}
+.contact-submit:disabled { cursor: wait; opacity: .85; }
+.contact-submit.is-sent { background: #247a50; }
+.contact-submit.is-failed { background: #a33b36; }
+.submit-spinner {
+  display: none;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+}
+.contact-submit.is-sending .submit-spinner { display: inline-block; animation: contact-spin .7s linear infinite; }
+@keyframes contact-spin { to { transform: rotate(360deg); } }
+.form-message { min-height: 25px; margin: 0; line-height: 1.5; }
+.form-message.is-success { color: #247a50 !important; }
+.form-message.is-error { color: #a33b36 !important; }
+.form-message a { color: inherit; font-weight: 700; text-decoration: underline; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .contact-submit, .contact-submit.is-sending .submit-spinner { animation: none; transition: none; }
+}

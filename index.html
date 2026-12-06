@@ -129,7 +129,7 @@
             <p><strong>Location</strong><br>India</p>
           </div>
         </div>
-        <form id="contactForm" class="contact-form" action="https://formsubmit.co/manoj.belsar@gmail.com" method="POST">
+        <form id="contactForm" class="contact-form" action="https://formsubmit.co/ajax/manoj.belsar@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="New portfolio enquiry - Manoj Kumar Vats">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_replyto" id="contactReplyTo" value="">
@@ -138,8 +138,8 @@
           <label>Email<input type="email" id="contactEmail" name="email" autocomplete="email" required></label>
           <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
           <label>Message<textarea name="message" rows="5" required></textarea></label>
-          <button class="btn btn-primary" type="submit">Send Message</button>
-          <p id="formMessage" class="form-message" role="status"></p>
+          <button class="btn btn-primary contact-submit" id="contactSubmit" type="submit"><span class="submit-spinner" aria-hidden="true"></span><span class="submit-label">Send Message</span></button>
+          <p id="formMessage" class="form-message" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
       </div>
     </section>
