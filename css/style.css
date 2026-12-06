@@ -73,7 +73,16 @@ button,input,textarea{font:inherit}
  .section{padding:65px 0}.cards.three,.cards.four,.gallery{grid-template-columns:1fr}
  .footer-inner{flex-direction:column;text-align:center}.hero h1{font-size:2.7rem}
 }
+
 .profile-photo{width:min(360px,80vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:12px solid #fff;box-shadow:0 15px 40px rgba(80,60,40,.12);display:block}
-.about-photo-frame{width:100%;border-radius:14px;overflow:hidden;background:#e8ded4}.about-photo-frame img{display:block;width:100%;height:auto;object-fit:contain}
+.bio-roles{margin-top:28px;padding:24px;background:#f7f3ef;border-left:4px solid var(--accent);border-radius:8px}.bio-roles h3{margin-bottom:14px;font-size:1.05rem}.bio-roles ul{list-style:none;display:grid;gap:14px}.bio-roles li{color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--border)}.bio-roles li:last-child{border-bottom:0;padding-bottom:0}.bio-roles strong{color:var(--ink)}
+.gallery-stories{display:grid;gap:32px}.gallery-story{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 8px 25px rgba(70,50,35,.05)}.gallery-story:nth-child(even) .gallery-story-image{order:2}.gallery-story:nth-child(even) .gallery-story-content{order:1}.gallery-story-image{min-height:320px;background:#e8ded4}.gallery-story-image img{width:100%;height:100%;display:block;object-fit:contain}.gallery-story-content{display:flex;flex-direction:column;justify-content:center;padding:40px}.gallery-story-content h3{font-size:1.5rem;line-height:1.3;margin-bottom:16px}.gallery-story-content p{color:var(--muted)}.gallery-story-content strong{color:var(--ink)}
+@media(max-width:800px){.profile-photo{width:min(280px,70vw)}.gallery-story{grid-template-columns:1fr}.gallery-story:nth-child(even) .gallery-story-image,.gallery-story:nth-child(even) .gallery-story-content{order:initial}.gallery-story-image{min-height:auto;aspect-ratio:16/10}.gallery-story-content{padding:28px}}
+
 .designation-subtitle{display:inline-block;font-size:.72em;font-weight:500;color:var(--muted);margin-top:4px}
-@media(max-width:800px){.profile-photo{width:min(280px,70vw)}}
+
+.about-photo-frame{width:100%;min-width:0;border-radius:14px;overflow:hidden;background:#e8ded4}
+.about-photo-frame img{display:block;width:100%;height:auto;object-fit:contain;object-position:center}
+
+/* Hidden anti-spam field used by the contact form service. */
+.form-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
